@@ -532,7 +532,49 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
     content: ''; position: absolute; inset: 0;
     background: radial-gradient(125% 85% at 50% 42%, rgba(10,8,9,.26) 0%, rgba(10,8,9,.58) 55%, rgba(10,8,9,.9) 100%);
 }
-#intro.out { opacity: 0; pointer-events: none; }
+#intro.out { opacity: 0; pointer-events: none; transition: opacity .32s ease 1s; }
+/* الخروج: نفس الشد والدفع — الكلمة بتتزق وتخرج، وبعدها الموقع يفتح */
+#intro.out .intro-stage { animation: dragOut .64s cubic-bezier(.45,0,.8,.25) both; }
+#intro.out .fig-pull { animation: heavePull .64s cubic-bezier(.45,0,.8,.25) both; }
+#intro.out .fig-push { animation: heavePush .64s cubic-bezier(.45,0,.8,.25) both; }
+/* النقطة البيضا بعد ما الكلمة تتزق وتخرج: بتنزل من فوق على نص الشاشة وبعدها الموقع يفتح */
+.intro-dot {
+    position: absolute; left: 50%; top: 50%; width: 15px; height: 15px;
+    margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #fff;
+    opacity: 0; transform: translateY(-52vh) scale(.65); z-index: 3;
+    box-shadow: 0 0 0 0 rgba(255,255,255,.55), 0 0 24px rgba(255,255,255,.8);
+}
+#intro.out .intro-dot {
+    animation: dotDrop .52s cubic-bezier(.55,.06,.9,.42) .42s both,
+               dotPulse .5s ease-out .94s both;
+}
+@keyframes dotDrop {
+    0%   { opacity: 0; transform: translateY(-52vh) scale(.65); }
+    14%  { opacity: 1; transform: translateY(-44vh) scale(.7); }
+    74%  { opacity: 1; transform: translateY(6px) scale(1); }
+    87%  { transform: translateY(-3px) scale(1.08,.92); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dotPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255,255,255,.55), 0 0 24px rgba(255,255,255,.8); }
+    100% { box-shadow: 0 0 0 36px rgba(255,255,255,0), 0 0 40px rgba(255,255,255,.35); }
+}
+
+@keyframes dragOut {
+    0%   { transform: translate3d(0,0,0) rotate(0) scale(1); }
+    18%  { transform: translate3d(2vw,0,0) rotate(1.6deg) scale(1.01); }
+    100% { transform: translate3d(-122vw,0,0) rotate(-5deg) scale(1); }
+}
+@keyframes heavePull {
+    0%   { transform: rotate(8deg) translateY(0); }
+    30%  { transform: rotate(3deg) translateY(-3px); }
+    100% { transform: rotate(22deg) translateY(-6px); }
+}
+@keyframes heavePush {
+    0%   { transform: rotate(-10deg) translateY(0); }
+    30%  { transform: rotate(-4deg) translateY(-3px); }
+    100% { transform: rotate(-26deg) translateY(-6px); }
+}
 
 .intro-stage {
     position: relative; z-index: 2;
@@ -599,6 +641,7 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) {
     .intro-stage, .fig-pull, .fig-push, .rope { animation-duration: .4s; }
+    #intro.out { transition-duration: .2s; transition-delay: .1s; }
 }
 @media print { #intro { display: none !important; } }
 
@@ -3758,7 +3801,7 @@ window.ESSAYS['ar:8'] = {
         '<div class="intro-group"><span class="intro-w">حامد</span>' +
         '<span class="intro-w">عمك</span></div>' +
         '<div class="fig fig-push">' + FIG + '</div>' +
-        '</div>';
+        '</div><div class="intro-dot"></div>';
     document.body.appendChild(el);
     var finished = false;
     function finish() {
@@ -3768,7 +3811,7 @@ window.ESSAYS['ar:8'] = {
         el.classList.add('out');
         setTimeout(function () {
             if (el && el.parentNode) el.parentNode.removeChild(el);
-        }, 680);
+        }, 1400);
     }
     setTimeout(finish, 2700);
     setTimeout(finish, 6000);
