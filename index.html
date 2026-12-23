@@ -520,7 +520,7 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 @media print { .hero { display: none !important; } }
 .head h1 { font-size: 25px; line-height: 1.3; }
 
-/* ====== مقدمة الموقع: الكلمة بتتسحب بحبل من قدام وحد يدفع من ورا ====== */
+/* ====== مقدمة الموقع: اتنين بيشيلوا الكلمة — واحد بيسحب بحبل من قدام وواحد بيدفع من ورا ====== */
 #intro {
     position: fixed; inset: 0; z-index: 9999;
     background: #151113 url("hero.jpg") center 32% / cover no-repeat;
@@ -530,69 +530,98 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 }
 #intro::after {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(125% 85% at 50% 42%, rgba(10,8,9,.28) 0%, rgba(10,8,9,.60) 55%, rgba(10,8,9,.9) 100%);
+    background: radial-gradient(125% 85% at 50% 42%, rgba(10,8,9,.26) 0%, rgba(10,8,9,.58) 55%, rgba(10,8,9,.9) 100%);
 }
 #intro.out { opacity: 0; pointer-events: none; }
 
-.intro-group {
+.intro-stage {
     position: relative; z-index: 2;
-    display: flex; align-items: center; justify-content: center; gap: .34em;
-    direction: rtl;
-    transform-origin: 60% 50%;
+    display: flex; align-items: center; justify-content: center; direction: ltr;
+    --fig: clamp(52px, 14.5vw, 92px);
+    --rope: clamp(26px, 8vw, 58px);
     will-change: transform;
     animation: dragIn 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
 }
-.intro-group::before {
-    content: '';
-    position: absolute; top: 50%; right: 100%;
-    height: 2.5px; width: 46vw; margin-right: 10px;
-    transform-origin: right center;
-    transform: translateY(-50%) rotate(-7deg);
-    border-radius: 3px;
-    background: linear-gradient(to left, rgba(255,255,255,.92), rgba(255,255,255,.55) 55%, rgba(255,255,255,0));
-    box-shadow: 0 0 8px rgba(255,255,255,.25);
-    animation: ropePull 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
-}
-.intro-group::after {
-    content: '';
-    position: absolute; top: 50%; right: calc(100% + 46vw + 8px);
-    width: 7px; height: 7px; margin-top: -4px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.9);
-    box-shadow: 0 0 10px rgba(255,255,255,.5);
-    animation: ropeEnd 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
-}
+.intro-group { display: flex; align-items: center; justify-content: center; gap: .3em; direction: rtl; }
 .intro-w {
-    color: #fff; font-weight: 800; line-height: 1;
-    font-size: clamp(42px, 14vw, 88px);
-    text-shadow: 0 8px 34px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5);
-    will-change: transform;
+    color: #0d0b0c; font-weight: 800; line-height: 1;
+    font-size: clamp(30px, 10.4vw, 72px);
+    -webkit-text-stroke: 2.2px rgba(255,255,255,.96);
+    paint-order: stroke fill;
+    text-shadow: 0 6px 22px rgba(0,0,0,.5);
 }
-
+.fig { flex: 0 0 auto; height: var(--fig); width: calc(var(--fig) * .6); opacity: .96; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+.fig svg { display: block; height: 100%; width: 100%; }
+.fig path, .fig circle { fill: none; stroke: #ffffff; stroke-linecap: round; stroke-linejoin: round; }
+.fig .solid { fill: #ffffff; stroke: none; }
+.fig-pull { transform-origin: 50% 100%; animation: leanPull 1.25s cubic-bezier(.2,.9,.22,1) .08s both; }
+.fig-push { transform-origin: 50% 100%; margin-right: calc(var(--rope) * .8); animation: leanPush 1.25s cubic-bezier(.2,.9,.22,1) .08s both; }
+.rope {
+    flex: 0 0 auto; height: 3.5px; width: var(--rope);
+    margin: 0 3px; border-radius: 3px; position: relative;
+    background: linear-gradient(to right, rgba(255,255,255,.35), rgba(255,255,255,.95));
+    box-shadow: 0 0 8px rgba(255,255,255,.28);
+    transform-origin: left center;
+    animation: ropeFade 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
+}
+.rope::after {
+    content: ''; position: absolute; left: -5px; top: 50%;
+    width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+    background: rgba(255,255,255,.95); box-shadow: 0 0 8px rgba(255,255,255,.35);
+}
 @keyframes dragIn {
-    0%   { transform: translate3d(62vw,0,0) rotate(7deg) scaleX(1.03); }
-    42%  { transform: translate3d(22vw,0,0) rotate(4.5deg) scaleX(1.02); }
-    64%  { transform: translate3d(4vw,0,0) rotate(1.6deg) scale(1.05); }
-    78%  { transform: translate3d(-2.4vw,0,0) rotate(-1.4deg) scale(1.02); }
-    90%  { transform: translate3d(.9vw,0,0) rotate(.4deg) scale(.997); }
+    0%   { transform: translate3d(64vw,0,0) rotate(6deg) scaleX(1.02); }
+    42%  { transform: translate3d(22vw,0,0) rotate(4deg) scaleX(1.01); }
+    64%  { transform: translate3d(4vw,0,0) rotate(1.4deg) scale(1.03); }
+    78%  { transform: translate3d(-2.2vw,0,0) rotate(-1.2deg) scale(1.01); }
+    90%  { transform: translate3d(.8vw,0,0) rotate(.4deg) scale(.998); }
     100% { transform: translate3d(0,0,0) rotate(0) scale(1); }
 }
-@keyframes ropePull {
-    0%   { width: 46vw; opacity: .95; transform: translateY(-50%) rotate(-9deg); }
-    45%  { width: 26vw; opacity: .95; transform: translateY(-50%) rotate(-6deg); }
-    70%  { width: 8vw; opacity: .8;  transform: translateY(-50%) rotate(-2deg); }
-    88%  { width: 1.5vw; opacity: .35; transform: translateY(-50%) rotate(0deg); }
-    100% { width: 0; opacity: 0; transform: translateY(-50%) rotate(0deg); }
+@keyframes leanPull {
+    0%   { transform: rotate(16deg) translateY(0); }
+    30%  { transform: rotate(12deg) translateY(-2px); }
+    55%  { transform: rotate(15deg) translateY(1px); }
+    75%  { transform: rotate(10deg) translateY(0); }
+    100% { transform: rotate(8deg) translateY(0); }
 }
-@keyframes ropeEnd {
-    0%   { opacity: .9; transform: translateX(0); }
-    70%  { opacity: .7; transform: translateX(26vw); }
-    100% { opacity: 0; transform: translateX(44vw); }
+@keyframes leanPush {
+    0%   { transform: rotate(-20deg) translateY(0); }
+    30%  { transform: rotate(-16deg) translateY(-2px); }
+    55%  { transform: rotate(-19deg) translateY(1px); }
+    75%  { transform: rotate(-13deg) translateY(0); }
+    100% { transform: rotate(-10deg) translateY(0); }
+}
+@keyframes ropeFade {
+    0%   { opacity: .95; transform: scaleX(1) rotate(-3deg); }
+    45%  { opacity: 1;   transform: scaleX(1.02) rotate(-2deg); }
+    75%  { opacity: .95; transform: scaleX(1) rotate(-1deg); }
+    100% { opacity: .9;  transform: scaleX(1) rotate(-1deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .intro-group, .intro-group::before, .intro-group::after { animation-duration: .4s; }
+    .intro-stage, .fig-pull, .fig-push, .rope { animation-duration: .4s; }
 }
 @media print { #intro { display: none !important; } }
+
+/* ====== صورة المستخدم خلفية الموقع كله (مش شاشة الدخول بس) ====== */
+html { background: #151113; }
+body { background: transparent !important; }
+body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: #151113 url("hero.jpg") center 30% / cover no-repeat;
+}
+body::after {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(16,12,14,.52) 0%, rgba(16,12,14,.66) 45%, rgba(16,12,14,.78) 100%);
+}
+.wrap { position: relative; z-index: 1; }
+.head h1 { color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.65); }
+.head .sub, .head .intro { color: #f3ece9; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+.gtoolbar, .doc-toolbar { background: rgba(244,239,236,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media print {
+    body::before, body::after { display: none !important; }
+    body { background: #fff !important; }
+}
+html.gprinting body::before, html.gprinting body::after { display: none !important; }
 
 </style>
 </head>
@@ -3715,8 +3744,21 @@ window.ESSAYS['ar:8'] = {
     var el = document.createElement('div');
     el.id = 'intro';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="intro-group"><span class="intro-w">حامد</span>' +
-        '<span class="intro-w">عمك</span></div>';
+    var FIG = '<svg viewBox="0 0 60 100" aria-hidden="true">' +
+        '<circle class="solid" cx="30" cy="11" r="9"/>' +
+        '<path d="M30 20 L30 58" stroke-width="19"/>' +
+        '<path d="M30 56 L20 93" stroke-width="11"/>' +
+        '<path d="M30 56 L40 93" stroke-width="11"/>' +
+        '<path d="M30 30 L8 35" stroke-width="9"/>' +
+        '<path d="M30 37 L11 47" stroke-width="9"/>' +
+        '</svg>';
+    el.innerHTML = '<div class="intro-stage">' +
+        '<div class="fig fig-pull">' + FIG + '</div>' +
+        '<div class="rope"></div>' +
+        '<div class="intro-group"><span class="intro-w">حامد</span>' +
+        '<span class="intro-w">عمك</span></div>' +
+        '<div class="fig fig-push">' + FIG + '</div>' +
+        '</div>';
     document.body.appendChild(el);
     var finished = false;
     function finish() {
