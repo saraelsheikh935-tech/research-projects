@@ -448,7 +448,9 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 }
 .gpage .ghead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 6px; border-bottom: 1px solid #e6e3e4; margin-bottom: 14px; font-size: 9.5px; color: #7b7476; }
 .gpage .ghead span:first-child { font-weight: 600; color: #4a4446; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
-.gpage .gfoot { position: absolute; bottom: 26px; left: 58px; right: 58px; text-align: center; font-size: 9.5px; color: #8b8486; }
+.gpage .gfoot { position: absolute; bottom: 24px; left: 58px; right: 58px; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 9px; color: #8b8486; }
+.gpage .gfoot span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72%; }
+.gpage .gfoot span:last-child { white-space: nowrap; font-weight: 600; color: #6b6466; }
 .gbody { text-align: justify; }
 .gbody p { margin: 0 0 9px; }
 .gbody .gt { font-size: 20px; font-weight: 700; line-height: 1.45; margin: 0 0 10px; color: #1b1819; text-align: center; }
@@ -475,7 +477,7 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
     @page { size: A4; margin: 0; }
     html.gprinting, html.gprinting body { background: #fff !important; }
     html.gprinting .wrap { max-width: none; padding: 0; }
-    html.gprinting .head, html.gprinting .genform, html.gprinting #docapp, html.gprinting #app,
+    html.gprinting .head, html.gprinting .genform, html.gprinting .gout, html.gprinting #docapp, html.gprinting #app,
     html.gprinting .gtoolbar, html.gprinting .gmeta, html.gprinting .no-print { display: none !important; }
     html.gprinting #genapp { padding: 0; margin: 0; }
     html.gprinting .gview { overflow: visible !important; height: auto !important; }
@@ -3489,8 +3491,9 @@ window.ESSAYS['ar:8'] = {
 
     function pageHtml(inner, title, student, idx, total) {
         var school = trim(state.school);
-        return '<div class="gpage' + (isEn() ? ' ltr' : '') + '">' +
-            '<div class="ghead"><span>' + esc(title) + '</span><span>' + esc(trim(student)) + '</span></div>' +
+        var head = idx === 1 ? '' :
+            '<div class="ghead"><span>' + esc(title) + '</span><span>' + esc(trim(student)) + '</span></div>';
+        return '<div class="gpage' + (isEn() ? ' ltr' : '') + '">' + head +
             '<div class="gbody">' + inner + '</div>' +
             '<div class="gfoot"><span>' + esc(school) + '</span><span>' + (isEn() ? 'Page ' + idx + ' of ' + total : 'صفحة ' + ar(idx) + ' من ' + ar(total)) + '</span></div>' +
             '</div>';
