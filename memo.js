@@ -417,6 +417,7 @@
             pr.remove();
             var r = parseResearch(acc);
             if (!r) { err('الرد جه مش مكتمل. جرّب تاني — لو اتكرر استنى دقيقة.'); return; }
+            if (researchWords(r) < 3000) return expandResearch(r);
             S.research = r;
             showResult(r);
         }).catch(function (e) {
@@ -427,6 +428,30 @@
             S.busy = false;
             sendEl.disabled = false;
             renderChips();
+        });
+    }
+
+    function expandResearch(r) {
+        var pr = progress('البحث طلع أقصر من ٣٠٠٠ كلمة — ميمو بيطوّله…');
+        var acc = '';
+        var started = Date.now();
+        var timer = setInterval(function () {
+            pr.set('بيطوّل البحث… ' + ar(Math.round((Date.now() - started) / 1000)) + ' ثانية');
+        }, 1000);
+        return streamCall({
+            mode: 'expand',
+            research: { title: r.title, question: r.question, sections: r.sections, sources: r.sources }
+        }, function (add) { acc += add; }).then(function () {
+            clearInterval(timer);
+            pr.remove();
+            var r2 = parseResearch(acc);
+            if (r2 && researchWords(r2) >= researchWords(r)) { S.research = r2; showResult(r2); }
+            else { S.research = r; showResult(r); }
+        }).catch(function () {
+            clearInterval(timer);
+            pr.remove();
+            S.research = r;
+            showResult(r);
         });
     }
 
