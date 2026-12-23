@@ -520,7 +520,7 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 @media print { .hero { display: none !important; } }
 .head h1 { font-size: 25px; line-height: 1.3; }
 
-/* ====== مقدمة الموقع: الكلمة بتتدخل من الناحيتين وتستقر في النص ====== */
+/* ====== مقدمة الموقع: الكلمة بتتسحب بحبل من قدام وحد يدفع من ورا ====== */
 #intro {
     position: fixed; inset: 0; z-index: 9999;
     background: #151113 url("hero.jpg") center 32% / cover no-repeat;
@@ -530,32 +530,67 @@ h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; }
 }
 #intro::after {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(125% 85% at 50% 42%, rgba(10,8,9,.30) 0%, rgba(10,8,9,.62) 55%, rgba(10,8,9,.9) 100%);
+    background: radial-gradient(125% 85% at 50% 42%, rgba(10,8,9,.28) 0%, rgba(10,8,9,.60) 55%, rgba(10,8,9,.9) 100%);
 }
 #intro.out { opacity: 0; pointer-events: none; }
-.intro-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .26em; direction: rtl; }
+
+.intro-group {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center; gap: .34em;
+    direction: rtl;
+    transform-origin: 60% 50%;
+    will-change: transform;
+    animation: dragIn 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
+}
+.intro-group::before {
+    content: '';
+    position: absolute; top: 50%; right: 100%;
+    height: 2.5px; width: 46vw; margin-right: 10px;
+    transform-origin: right center;
+    transform: translateY(-50%) rotate(-7deg);
+    border-radius: 3px;
+    background: linear-gradient(to left, rgba(255,255,255,.92), rgba(255,255,255,.55) 55%, rgba(255,255,255,0));
+    box-shadow: 0 0 8px rgba(255,255,255,.25);
+    animation: ropePull 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
+}
+.intro-group::after {
+    content: '';
+    position: absolute; top: 50%; right: calc(100% + 46vw + 8px);
+    width: 7px; height: 7px; margin-top: -4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    box-shadow: 0 0 10px rgba(255,255,255,.5);
+    animation: ropeEnd 1.25s cubic-bezier(.2,.9,.22,1) .08s both;
+}
 .intro-w {
     color: #fff; font-weight: 800; line-height: 1;
     font-size: clamp(42px, 14vw, 88px);
     text-shadow: 0 8px 34px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5);
-    will-change: transform, opacity;
+    will-change: transform;
 }
-.intro-r { transform: translate3d(72vw,0,0) rotate(7deg); animation: carryR .95s cubic-bezier(.19,.87,.24,1) .1s both; }
-.intro-l { transform: translate3d(-72vw,0,0) rotate(-7deg); animation: carryL .95s cubic-bezier(.19,.87,.24,1) .1s both; }
-@keyframes carryR {
-    0%   { transform: translate3d(72vw,0,0) rotate(7deg); }
-    62%  { transform: translate3d(-1.6vw,0,0) rotate(-1deg) scale(1.06); }
-    82%  { transform: translate3d(.6vw,0,0) rotate(.4deg) scale(.995); }
+
+@keyframes dragIn {
+    0%   { transform: translate3d(62vw,0,0) rotate(7deg) scaleX(1.03); }
+    42%  { transform: translate3d(22vw,0,0) rotate(4.5deg) scaleX(1.02); }
+    64%  { transform: translate3d(4vw,0,0) rotate(1.6deg) scale(1.05); }
+    78%  { transform: translate3d(-2.4vw,0,0) rotate(-1.4deg) scale(1.02); }
+    90%  { transform: translate3d(.9vw,0,0) rotate(.4deg) scale(.997); }
     100% { transform: translate3d(0,0,0) rotate(0) scale(1); }
 }
-@keyframes carryL {
-    0%   { transform: translate3d(-72vw,0,0) rotate(-7deg); }
-    62%  { transform: translate3d(1.6vw,0,0) rotate(1deg) scale(1.06); }
-    82%  { transform: translate3d(-.6vw,0,0) rotate(-.4deg) scale(.995); }
-    100% { transform: translate3d(0,0,0) rotate(0) scale(1); }
+@keyframes ropePull {
+    0%   { width: 46vw; opacity: .95; transform: translateY(-50%) rotate(-9deg); }
+    45%  { width: 26vw; opacity: .95; transform: translateY(-50%) rotate(-6deg); }
+    70%  { width: 8vw; opacity: .8;  transform: translateY(-50%) rotate(-2deg); }
+    88%  { width: 1.5vw; opacity: .35; transform: translateY(-50%) rotate(0deg); }
+    100% { width: 0; opacity: 0; transform: translateY(-50%) rotate(0deg); }
+}
+@keyframes ropeEnd {
+    0%   { opacity: .9; transform: translateX(0); }
+    70%  { opacity: .7; transform: translateX(26vw); }
+    100% { opacity: 0; transform: translateX(44vw); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .intro-r, .intro-l { animation-duration: .35s; }
+    .intro-group, .intro-group::before, .intro-group::after { animation-duration: .4s; }
 }
 @media print { #intro { display: none !important; } }
 
@@ -3680,8 +3715,8 @@ window.ESSAYS['ar:8'] = {
     var el = document.createElement('div');
     el.id = 'intro';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="intro-inner"><span class="intro-w intro-r">حامد</span>' +
-        '<span class="intro-w intro-l">عمك</span></div>';
+    el.innerHTML = '<div class="intro-group"><span class="intro-w">حامد</span>' +
+        '<span class="intro-w">عمك</span></div>';
     document.body.appendChild(el);
     var finished = false;
     function finish() {
